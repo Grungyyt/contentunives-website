@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { Dashboard } from "@/components/dashboard";
 import { Badge } from "@/components/vth-badge";
 import { SESSION_COOKIE, unseal } from "@/lib/session";
 import { avatarUrl, publicProfile } from "@/lib/vth";
@@ -20,7 +21,7 @@ export default async function HomePage() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="border-b border-white/10 bg-black/20">
-        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-6">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
           <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#C15F3C] to-[#EAB308] text-xs font-bold text-white">
               CU
@@ -48,54 +49,35 @@ export default async function HomePage() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-12">
-        <section className="flex flex-col items-start gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-8 sm:flex-row sm:items-center">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 py-8">
+        <section className="flex items-center gap-4">
           {/* Photo de profil VTH, toujours à jour via /user/<id>/logo */}
           {profile ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={avatarUrl(session.userId)}
               alt={displayName}
-              width={80}
-              height={80}
-              className="h-20 w-20 shrink-0 rounded-full border border-white/10 bg-zinc-800 object-cover"
+              width={48}
+              height={48}
+              className="h-12 w-12 shrink-0 rounded-full border border-white/10 bg-zinc-800 object-cover"
             />
           ) : (
-            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-2xl font-semibold text-zinc-300">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-base font-semibold text-zinc-300">
               {initial}
             </span>
           )}
-
-          <div className="flex min-w-0 flex-col gap-2">
-            <p className="text-xs font-medium uppercase tracking-wider text-[#EAB308]">
-              Connecté avec VTH
-            </p>
-            <h1 className="truncate text-2xl font-semibold tracking-tight text-white">
-              {displayName}
+          <div className="min-w-0">
+            <h1 className="truncate text-xl font-semibold tracking-tight text-white">
+              Tableau de bord
             </h1>
-            {handle && <p className="text-sm text-zinc-400">{handle}</p>}
-            {badges.length > 0 && (
-              <div className="mt-1 flex flex-wrap items-center gap-2 sm:hidden">
-                {badges.map((badge) => (
-                  <Badge key={badge.id} badge={badge} />
-                ))}
-              </div>
-            )}
+            <p className="truncate text-sm text-zinc-400">
+              {displayName}
+              {handle ? ` · ${handle}` : ""}
+            </p>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-8">
-          <h2 className="text-lg font-semibold text-white">
-            Bienvenue sur Content Univers
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
-            Tu es connecté avec ton compte VTH. Ton identifiant public est{" "}
-            <code className="rounded bg-black/40 px-1.5 py-0.5 font-mono text-xs text-zinc-300">
-              {session.userId}
-            </code>
-            .
-          </p>
-        </section>
+        <Dashboard userId={session.userId} />
       </main>
     </div>
   );
