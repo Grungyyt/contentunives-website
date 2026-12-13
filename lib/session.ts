@@ -19,8 +19,8 @@ const ALPHABET =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
 function secretKey(): Buffer {
-  const secret = process.env.VTH_SESSION_SECRET ?? process.env.VTH_API_KEY;
-  if (!secret) throw new Error("VTH_SESSION_SECRET (ou VTH_API_KEY) manquant");
+  const secret = process.env.VTH_API_KEY;
+  if (!secret) throw new Error("VTH_API_KEY manquant");
   return crypto
     .createHash("sha256")
     .update(`contentunivers/session:v1:${secret}`)
