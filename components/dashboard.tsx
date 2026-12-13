@@ -157,7 +157,7 @@ export function Dashboard({ userId }: { userId: string }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section id="chiffres" className="grid scroll-mt-6 gap-4 sm:grid-cols-3">
         {(
           [
             { key: "videos", label: "Vidéos" },
@@ -189,7 +189,7 @@ export function Dashboard({ userId }: { userId: string }) {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className={cardClass}>
+        <section id="todos" className={`${cardClass} scroll-mt-6`}>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-base font-semibold text-zinc-900">To do list</h2>
             <span className="text-xs text-zinc-500">
@@ -261,7 +261,7 @@ export function Dashboard({ userId }: { userId: string }) {
           </ul>
         </section>
 
-        <section className={cardClass}>
+        <section id="projets" className={`${cardClass} scroll-mt-6`}>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-base font-semibold text-zinc-900">Projets</h2>
             <span className="text-xs text-zinc-500">{data.projects.length}</span>
@@ -337,7 +337,7 @@ export function Dashboard({ userId }: { userId: string }) {
           </ul>
         </section>
 
-        <section className={cardClass}>
+        <section id="ab-tests" className={`${cardClass} scroll-mt-6`}>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-base font-semibold text-zinc-900">A/B tests</h2>
             <span className="text-xs text-zinc-500">{data.abTests.length}</span>
@@ -460,7 +460,7 @@ export function Dashboard({ userId }: { userId: string }) {
           </ul>
         </section>
 
-        <section className={cardClass}>
+        <section id="planning" className={`${cardClass} scroll-mt-6`}>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-base font-semibold text-zinc-900">
               Planning de publication

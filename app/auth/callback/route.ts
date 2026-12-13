@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
       createdAt: Date.now(),
     };
 
-    const response = redirectTo("/");
+    const response = redirectTo("/dashboard");
     response.cookies.set(SESSION_COOKIE, seal(session), sessionCookieOptions());
     response.cookies.delete(STATE_COOKIE);
     return response;

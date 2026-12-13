@@ -45,7 +45,7 @@ export async function proxy(request: NextRequest) {
 
   // Déjà connecté : /login renvoie à l'accueil.
   if (session && pathname === "/login") {
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
   let response: NextResponse;

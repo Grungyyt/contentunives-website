@@ -54,10 +54,10 @@ export default async function LoginPage({
 
           {session ? (
             <Link
-              href="/"
+              href="/dashboard"
               className="mt-6 flex h-11 w-full items-center justify-center rounded-lg bg-zinc-900 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
             >
-              Continuer vers l&apos;accueil
+              Continuer vers le tableau de bord
             </Link>
           ) : (
             <a
