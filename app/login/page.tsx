@@ -24,21 +24,21 @@ export default async function LoginPage({
   return (
     <main className="flex flex-1 items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm">
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 shadow-2xl shadow-black/40 backdrop-blur">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#C15F3C] to-[#EAB308] text-sm font-bold text-white">
-              CU
-            </span>
-            <div className="leading-tight">
-              <p className="text-sm font-semibold text-white">Content Univers</p>
-              <p className="text-xs text-zinc-400">Espace membres</p>
-            </div>
-          </div>
+        {/* Bannière de marque (fond noir retiré par le filtre) */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/banner.png"
+          alt="Content Univers"
+          width={1280}
+          height={720}
+          className="mb-6 w-full invert mix-blend-multiply"
+        />
 
-          <h1 className="text-2xl font-semibold tracking-tight text-white">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
             Connexion
           </h1>
-          <p className="mt-2 text-sm leading-6 text-zinc-400">
+          <p className="mt-2 text-sm leading-6 text-zinc-500">
             Cet espace est réservé aux membres. Connecte-toi avec ton compte VTH
             pour continuer.
           </p>
@@ -46,7 +46,7 @@ export default async function LoginPage({
           {message && (
             <p
               role="alert"
-              className="mt-5 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300"
+              className="mt-5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
             >
               {message}
             </p>
@@ -55,7 +55,7 @@ export default async function LoginPage({
           {session ? (
             <Link
               href="/"
-              className="mt-6 flex h-11 w-full items-center justify-center rounded-lg bg-white text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-200"
+              className="mt-6 flex h-11 w-full items-center justify-center rounded-lg bg-zinc-900 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
             >
               Continuer vers l&apos;accueil
             </Link>
@@ -82,7 +82,7 @@ export default async function LoginPage({
             </a>
           )}
 
-          <p className="mt-6 text-center text-xs text-zinc-500">
+          <p className="mt-6 text-center text-xs text-zinc-400">
             Tu seras redirigé vers auth.vth-mc.fr
           </p>
         </div>

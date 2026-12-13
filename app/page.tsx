@@ -20,13 +20,19 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-white/10 bg-black/20">
+      <header className="border-b border-zinc-200 bg-white">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
-          <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#C15F3C] to-[#EAB308] text-xs font-bold text-white">
-              CU
-            </span>
-            <span className="text-sm font-semibold text-white">
+          <div className="flex items-center gap-2.5">
+            {/* Logo de marque (fond noir retiré par le filtre) */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt=""
+              width={800}
+              height={800}
+              className="h-9 w-9 invert mix-blend-multiply"
+            />
+            <span className="text-sm font-semibold text-zinc-900">
               Content Univers
             </span>
           </div>
@@ -40,7 +46,7 @@ export default async function HomePage() {
             <form action="/api/auth/logout" method="post">
               <button
                 type="submit"
-                className="h-9 rounded-lg border border-white/15 px-3 text-xs font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+                className="h-9 rounded-lg border border-zinc-300 px-3 text-xs font-medium text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900"
               >
                 Se déconnecter
               </button>
@@ -50,6 +56,18 @@ export default async function HomePage() {
       </header>
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 py-8">
+        {/* Bannière de marque */}
+        <div className="overflow-hidden rounded-2xl border border-zinc-200">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/banner.png"
+            alt="Content Univers"
+            width={1280}
+            height={720}
+            className="h-36 w-full object-cover invert mix-blend-multiply"
+          />
+        </div>
+
         <section className="flex items-center gap-4">
           {/* Photo de profil VTH, toujours à jour via /user/<id>/logo */}
           {profile ? (
@@ -59,18 +77,18 @@ export default async function HomePage() {
               alt={displayName}
               width={48}
               height={48}
-              className="h-12 w-12 shrink-0 rounded-full border border-white/10 bg-zinc-800 object-cover"
+              className="h-12 w-12 shrink-0 rounded-full border border-zinc-200 bg-zinc-100 object-cover"
             />
           ) : (
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-base font-semibold text-zinc-300">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-base font-semibold text-zinc-600">
               {initial}
             </span>
           )}
           <div className="min-w-0">
-            <h1 className="truncate text-xl font-semibold tracking-tight text-white">
+            <h1 className="truncate text-xl font-semibold tracking-tight text-zinc-900">
               Tableau de bord
             </h1>
-            <p className="truncate text-sm text-zinc-400">
+            <p className="truncate text-sm text-zinc-500">
               {displayName}
               {handle ? ` · ${handle}` : ""}
             </p>

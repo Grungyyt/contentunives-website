@@ -115,9 +115,9 @@ function formatDate(date: string) {
   });
 }
 
-const cardClass = "rounded-2xl border border-white/10 bg-white/[0.03] p-6";
+const cardClass = "rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm";
 const inputClass =
-  "w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-[#C15F3C] focus:outline-none";
+  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[#C15F3C] focus:outline-none";
 const smallButtonClass =
   "h-9 shrink-0 rounded-lg bg-[#C15F3C] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#a94f30]";
 
@@ -182,7 +182,7 @@ export function Dashboard({ userId }: { userId: string }) {
                   },
                 })
               }
-              className="mt-2 w-full bg-transparent text-3xl font-semibold tracking-tight text-white focus:outline-none"
+              className="mt-2 w-full bg-transparent text-3xl font-semibold tracking-tight text-zinc-900 focus:outline-none"
             />
           </div>
         ))}
@@ -191,7 +191,7 @@ export function Dashboard({ userId }: { userId: string }) {
       <div className="grid gap-6 lg:grid-cols-2">
         <section className={cardClass}>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-white">To do list</h2>
+            <h2 className="text-base font-semibold text-zinc-900">To do list</h2>
             <span className="text-xs text-zinc-500">
               {doneTodos}/{data.todos.length}
             </span>
@@ -241,7 +241,7 @@ export function Dashboard({ userId }: { userId: string }) {
                 <label
                   htmlFor={`todo-${todo.id}`}
                   className={`flex-1 text-sm ${
-                    todo.done ? "text-zinc-500 line-through" : "text-zinc-200"
+                    todo.done ? "text-zinc-400 line-through" : "text-zinc-800"
                   }`}
                 >
                   {todo.text}
@@ -252,7 +252,7 @@ export function Dashboard({ userId }: { userId: string }) {
                   onClick={() =>
                     update({ todos: data.todos.filter((item) => item.id !== todo.id) })
                   }
-                  className="text-xs text-zinc-500 hover:text-red-400"
+                  className="text-xs text-zinc-400 hover:text-red-600"
                 >
                   Supprimer
                 </button>
@@ -263,7 +263,7 @@ export function Dashboard({ userId }: { userId: string }) {
 
         <section className={cardClass}>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-white">Projets</h2>
+            <h2 className="text-base font-semibold text-zinc-900">Projets</h2>
             <span className="text-xs text-zinc-500">{data.projects.length}</span>
           </div>
 
@@ -297,7 +297,7 @@ export function Dashboard({ userId }: { userId: string }) {
             )}
             {data.projects.map((project) => (
               <li key={project.id} className="flex items-center gap-3">
-                <span className="flex-1 truncate text-sm text-zinc-200">
+                <span className="flex-1 truncate text-sm text-zinc-800">
                   {project.name}
                 </span>
                 <select
@@ -312,7 +312,7 @@ export function Dashboard({ userId }: { userId: string }) {
                       ),
                     })
                   }
-                  className="h-9 rounded-lg border border-white/10 bg-black/30 px-2 text-xs text-zinc-200 focus:border-[#C15F3C] focus:outline-none"
+                  className="h-9 rounded-lg border border-zinc-300 bg-white px-2 text-xs text-zinc-800 focus:border-[#C15F3C] focus:outline-none"
                 >
                   {Object.entries(PROJECT_LABELS).map(([value, label]) => (
                     <option key={value} value={value}>
@@ -328,7 +328,7 @@ export function Dashboard({ userId }: { userId: string }) {
                       projects: data.projects.filter((item) => item.id !== project.id),
                     })
                   }
-                  className="text-xs text-zinc-500 hover:text-red-400"
+                  className="text-xs text-zinc-400 hover:text-red-600"
                 >
                   Supprimer
                 </button>
@@ -339,7 +339,7 @@ export function Dashboard({ userId }: { userId: string }) {
 
         <section className={cardClass}>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-white">A/B tests</h2>
+            <h2 className="text-base font-semibold text-zinc-900">A/B tests</h2>
             <span className="text-xs text-zinc-500">{data.abTests.length}</span>
           </div>
 
@@ -379,7 +379,7 @@ export function Dashboard({ userId }: { userId: string }) {
             {data.abTests.map((test) => (
               <li key={test.id} className="flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="truncate text-sm font-medium text-zinc-200">
+                  <span className="truncate text-sm font-medium text-zinc-800">
                     {test.name}
                   </span>
                   <button
@@ -390,7 +390,7 @@ export function Dashboard({ userId }: { userId: string }) {
                         abTests: data.abTests.filter((item) => item.id !== test.id),
                       })
                     }
-                    className="text-xs text-zinc-500 hover:text-red-400"
+                    className="text-xs text-zinc-400 hover:text-red-600"
                   >
                     Supprimer
                   </button>
@@ -402,7 +402,7 @@ export function Dashboard({ userId }: { userId: string }) {
                         className={`flex h-6 w-6 items-center justify-center rounded-md text-xs font-bold ${
                           test.winner === side
                             ? "bg-[#C15F3C] text-white"
-                            : "bg-white/10 text-zinc-400"
+                            : "bg-zinc-100 text-zinc-500"
                         }`}
                       >
                         {side.toUpperCase()}
@@ -422,7 +422,7 @@ export function Dashboard({ userId }: { userId: string }) {
                         }
                         placeholder={side === "a" ? "Variante A" : "Variante B"}
                         aria-label={`${test.name} variante ${side.toUpperCase()}`}
-                        className="h-9 w-full rounded-lg border border-white/10 bg-black/30 px-2 text-xs text-white placeholder:text-zinc-500 focus:border-[#C15F3C] focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-zinc-300 bg-white px-2 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-[#C15F3C] focus:outline-none"
                       />
                     </div>
                   ))}
@@ -447,8 +447,8 @@ export function Dashboard({ userId }: { userId: string }) {
                       }
                       className={`rounded-lg border px-2 py-1 text-xs transition-colors ${
                         test.winner === value
-                          ? "border-[#C15F3C] text-white"
-                          : "border-white/10 text-zinc-400 hover:text-zinc-200"
+                          ? "border-[#C15F3C] bg-[#C15F3C]/10 text-[#C15F3C]"
+                          : "border-zinc-300 text-zinc-500 hover:text-zinc-900"
                       }`}
                     >
                       {label}
@@ -462,7 +462,7 @@ export function Dashboard({ userId }: { userId: string }) {
 
         <section className={cardClass}>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-white">
+            <h2 className="text-base font-semibold text-zinc-900">
               Planning de publication
             </h2>
             <span className="text-xs text-zinc-500">{data.publications.length}</span>
@@ -512,15 +512,15 @@ export function Dashboard({ userId }: { userId: string }) {
             {upcoming.map((publication) => (
               <li
                 key={publication.id}
-                className="flex items-center gap-3 rounded-lg border border-white/10 bg-black/20 px-3 py-2"
+                className="flex items-center gap-3 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2"
               >
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate text-sm text-zinc-200">
+                  <span className="truncate text-sm text-zinc-800">
                     {publication.title}
                   </span>
                   <span
                     className={`text-xs ${
-                      publication.date === today ? "text-[#EAB308]" : "text-zinc-500"
+                      publication.date === today ? "text-[#C15F3C]" : "text-zinc-500"
                     }`}
                   >
                     {formatDate(publication.date)}
@@ -540,7 +540,7 @@ export function Dashboard({ userId }: { userId: string }) {
                       ),
                     })
                   }
-                  className="h-9 rounded-lg border border-white/10 bg-black/30 px-2 text-xs text-zinc-200 focus:border-[#C15F3C] focus:outline-none"
+                  className="h-9 rounded-lg border border-zinc-300 bg-white px-2 text-xs text-zinc-800 focus:border-[#C15F3C] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -552,7 +552,7 @@ export function Dashboard({ userId }: { userId: string }) {
                       ),
                     })
                   }
-                  className="text-xs text-zinc-500 hover:text-red-400"
+                  className="text-xs text-zinc-400 hover:text-red-600"
                 >
                   Supprimer
                 </button>
@@ -562,7 +562,7 @@ export function Dashboard({ userId }: { userId: string }) {
         </section>
       </div>
 
-      <p className="text-xs text-zinc-600">
+      <p className="text-xs text-zinc-400">
         Les données sont enregistrées dans ce navigateur.
       </p>
     </div>
