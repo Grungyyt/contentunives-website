@@ -1,64 +1,101 @@
-import Image from "next/image";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { Badge } from "@/components/vth-badge";
+import { SESSION_COOKIE, unseal } from "@/lib/session";
+import { avatarUrl, publicProfile } from "@/lib/vth";
 
-export default function Home() {
+export default async function HomePage() {
+  const session = unseal((await cookies()).get(SESSION_COOKIE)?.value);
+
+  if (!session) {
+    redirect("/login");
+  }
+
+  const profile = await publicProfile(session.userId);
+  const displayName = profile?.displayName ?? "Membre";
+  const handle = profile?.handle ? `@${profile.handle}` : null;
+  const badges = profile?.badges ?? [];
+  const initial = displayName.slice(0, 1).toUpperCase();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-1 flex-col">
+      <header className="border-b border-white/10 bg-black/20">
+        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-6">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#C15F3C] to-[#EAB308] text-xs font-bold text-white">
+              CU
+            </span>
+            <span className="text-sm font-semibold text-white">
+              Content Univers
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-2 sm:flex">
+              {badges.map((badge) => (
+                <Badge key={badge.id} badge={badge} />
+              ))}
+            </div>
+            <form action="/api/auth/logout" method="post">
+              <button
+                type="submit"
+                className="h-9 rounded-lg border border-white/15 px-3 text-xs font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+              >
+                Se déconnecter
+              </button>
+            </form>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </header>
+
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-12">
+        <section className="flex flex-col items-start gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-8 sm:flex-row sm:items-center">
+          {/* Photo de profil VTH, toujours à jour via /user/<id>/logo */}
+          {profile ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={avatarUrl(session.userId)}
+              alt={displayName}
+              width={80}
+              height={80}
+              className="h-20 w-20 shrink-0 rounded-full border border-white/10 bg-zinc-800 object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          ) : (
+            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-2xl font-semibold text-zinc-300">
+              {initial}
+            </span>
+          )}
+
+          <div className="flex min-w-0 flex-col gap-2">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#EAB308]">
+              Connecté avec VTH
+            </p>
+            <h1 className="truncate text-2xl font-semibold tracking-tight text-white">
+              {displayName}
+            </h1>
+            {handle && <p className="text-sm text-zinc-400">{handle}</p>}
+            {badges.length > 0 && (
+              <div className="mt-1 flex flex-wrap items-center gap-2 sm:hidden">
+                {badges.map((badge) => (
+                  <Badge key={badge.id} badge={badge} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-8">
+          <h2 className="text-lg font-semibold text-white">
+            Bienvenue sur Content Univers
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
+            Tu es connecté avec ton compte VTH. Ton identifiant public est{" "}
+            <code className="rounded bg-black/40 px-1.5 py-0.5 font-mono text-xs text-zinc-300">
+              {session.userId}
+            </code>
+            .
+          </p>
+        </section>
       </main>
     </div>
   );
