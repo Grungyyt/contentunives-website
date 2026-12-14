@@ -14,6 +14,14 @@ export type AbTest = {
   winner: "pending" | "a" | "b";
 };
 export type Publication = { id: string; date: string; title: string };
+export type IdeaStatus = "idea" | "kept" | "published";
+export type Idea = {
+  id: string;
+  title: string;
+  concept: string;
+  score: number;
+  status: IdeaStatus;
+};
 
 export type DashboardData = {
   stats: { videos: number; views: number; subscribers: number };
@@ -21,6 +29,13 @@ export type DashboardData = {
   projects: Project[];
   abTests: AbTest[];
   publications: Publication[];
+  ideas: Idea[];
+};
+
+export const IDEA_LABELS: Record<IdeaStatus, string> = {
+  idea: "À explorer",
+  kept: "Retenue",
+  published: "Publiée",
 };
 
 const STORAGE_PREFIX = "contentunivers.dashboard.v1";
@@ -37,6 +52,7 @@ export const EMPTY: DashboardData = {
   projects: [],
   abTests: [],
   publications: [],
+  ideas: [],
 };
 
 /** Store en mémoire, avec localStorage en copie (si le navigateur l'autorise). */
@@ -100,6 +116,7 @@ function parse(raw: string | null): DashboardData {
       projects: Array.isArray(parsed.projects) ? parsed.projects : [],
       abTests: Array.isArray(parsed.abTests) ? parsed.abTests : [],
       publications: Array.isArray(parsed.publications) ? parsed.publications : [],
+      ideas: Array.isArray(parsed.ideas) ? parsed.ideas : [],
     };
   } catch {
     return EMPTY;

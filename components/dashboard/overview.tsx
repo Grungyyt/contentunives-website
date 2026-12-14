@@ -16,6 +16,11 @@ export function Overview({ userId }: { userId: string }) {
 
   const tools = [
     {
+      href: "/dashboard/idees",
+      label: "Idées",
+      value: plural(data.ideas.length, "idée"),
+    },
+    {
       href: "/dashboard/to-do",
       label: "To do list",
       value:
