@@ -1,3 +1,4 @@
+import { BrandImage } from "@/components/brand-image";
 import { MobileNav, SidebarNav } from "@/components/sidebar";
 import { Badge } from "@/components/vth-badge";
 import { currentSession } from "@/lib/current-session";
@@ -17,13 +18,13 @@ export default async function DashboardLayout({
 
   const avatar = profile ? (
     // Photo de profil VTH, toujours à jour via /user/<id>/logo
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <BrandImage
       src={avatarUrl(session.userId)}
       alt={displayName}
       width={36}
       height={36}
-      className="h-9 w-9 shrink-0 rounded-full border border-zinc-200 bg-zinc-100 object-cover"
+      containerClassName="h-9 w-9 shrink-0 rounded-full"
+      className="h-full w-full rounded-full border border-zinc-200 bg-zinc-100 object-cover"
     />
   ) : (
     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-xs font-semibold text-zinc-600">
@@ -71,13 +72,13 @@ export default async function DashboardLayout({
         {/* Barre du haut (mobile) */}
         <header className="flex h-16 items-center justify-between gap-4 border-b border-zinc-200 px-6 sm:hidden">
           <div className="flex items-center gap-2.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <BrandImage
               src="/logo.png"
               alt=""
               width={800}
               height={800}
-              className="h-8 w-8 invert mix-blend-multiply"
+              containerClassName="h-8 w-8 shrink-0"
+              className="h-full w-full invert mix-blend-multiply"
             />
             <span className="text-sm font-semibold text-zinc-900">Content Univers</span>
           </div>

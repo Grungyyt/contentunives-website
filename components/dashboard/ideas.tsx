@@ -138,6 +138,10 @@ export function IdeasTool({ userId }: { userId: string }) {
             ))}
           </ul>
         )}
+
+        <p className="mt-3 text-[11px] text-zinc-400">
+          Intelligence Artificielle propulsée par VTH AI
+        </p>
       </div>
 
       <p className="mb-2 mt-5 text-xs uppercase tracking-wider text-zinc-400">

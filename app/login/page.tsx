@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { BrandImage } from "@/components/brand-image";
 import { SESSION_COOKIE, unseal } from "@/lib/session";
 
 const ERRORS: Record<string, string> = {
@@ -25,13 +26,13 @@ export default async function LoginPage({
     <main className="flex flex-1 items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm">
         {/* Bannière de marque (fond noir retiré par le filtre) */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <BrandImage
           src="/banner.png"
           alt="Content Univers"
           width={1280}
           height={720}
-          className="mb-6 w-full invert mix-blend-multiply"
+          containerClassName="mb-6 aspect-[16/9] w-full"
+          className="h-full w-full object-cover invert mix-blend-multiply"
         />
 
         <div className="rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">

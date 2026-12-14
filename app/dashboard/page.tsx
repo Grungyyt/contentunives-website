@@ -1,3 +1,4 @@
+import { BrandImage } from "@/components/brand-image";
 import { Overview } from "@/components/dashboard/overview";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { currentSession } from "@/lib/current-session";
@@ -7,16 +8,14 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <div className="overflow-hidden rounded-2xl border border-zinc-200">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/banner.png"
-          alt="Content Univers"
-          width={1280}
-          height={720}
-          className="h-36 w-full object-cover invert mix-blend-multiply"
-        />
-      </div>
+      <BrandImage
+        src="/banner.png"
+        alt="Content Univers"
+        width={1280}
+        height={720}
+        containerClassName="h-36 w-full rounded-2xl border border-zinc-200"
+        className="h-full w-full object-cover invert mix-blend-multiply"
+      />
 
       <PageHeader
         title="Vue d'ensemble"

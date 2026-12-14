@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandImage } from "./brand-image";
 
 export const NAV = [
   { href: "/dashboard", label: "Vue d'ensemble" },
@@ -27,13 +28,13 @@ export function SidebarNav() {
   return (
     <>
       <div className="flex h-16 items-center gap-2.5 border-b border-zinc-200 px-5">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <BrandImage
           src="/logo.png"
           alt=""
           width={800}
           height={800}
-          className="h-8 w-8 invert mix-blend-multiply"
+          containerClassName="h-8 w-8 shrink-0"
+          className="h-full w-full invert mix-blend-multiply"
         />
         <span className="text-sm font-semibold text-zinc-900">Content Univers</span>
       </div>
