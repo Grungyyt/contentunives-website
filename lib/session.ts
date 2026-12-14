@@ -15,6 +15,27 @@ export const SESSION_COOKIE = "cv_session";
 export const STATE_COOKIE = "cv_oauth_state";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
 
+/** Domaine du site principal. */
+const SITE_DOMAIN = "contentunivers.fr";
+/** Le tableau de bord vit uniquement sur ce domaine. */
+export const DASHBOARD_HOST = `app.${SITE_DOMAIN}`;
+
+/** Nom d'hôte sans port, en minuscules. */
+export function hostOf(host: string | null | undefined): string {
+  return (host ?? "").split(":")[0].trim().toLowerCase();
+}
+
+/** true si l'hôte appartient au site principal (contentunivers.fr). */
+export function isSiteHost(host: string | null | undefined): boolean {
+  const name = hostOf(host);
+  return name === SITE_DOMAIN || name.endsWith(`.${SITE_DOMAIN}`);
+}
+
+/** Cookie partagé entre les sous-domaines du site, sinon cookie de l'hôte. */
+function cookieDomain(host: string | null | undefined): string | undefined {
+  return isSiteHost(host) ? `.${SITE_DOMAIN}` : undefined;
+}
+
 const ALPHABET =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
@@ -83,22 +104,27 @@ export function redirectTo(path: string, status: 302 | 303 = 303): NextResponse 
   return response;
 }
 
-export function sessionCookieOptions(maxAge: number = SESSION_MAX_AGE) {
+export function sessionCookieOptions(
+  host?: string | null,
+  maxAge: number = SESSION_MAX_AGE,
+) {
   return {
     httpOnly: true,
     sameSite: "lax" as const,
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge,
+    domain: cookieDomain(host),
   };
 }
 
-export function stateCookieOptions() {
+export function stateCookieOptions(host?: string | null) {
   return {
     httpOnly: true,
     sameSite: "lax" as const,
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 60 * 10,
+    domain: cookieDomain(host),
   };
 }

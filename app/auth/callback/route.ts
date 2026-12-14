@@ -5,22 +5,24 @@ import {
   redirectTo,
   seal,
   sessionCookieOptions,
+  stateCookieOptions,
   type Session,
 } from "@/lib/session";
 import { exchangeCode, serviceUser } from "@/lib/vth";
 
-function fail(reason: string) {
-  const response = redirectTo(`/login?error=${reason}`);
-  response.cookies.delete(STATE_COOKIE);
-  response.cookies.delete(SESSION_COOKIE);
-  return response;
-}
-
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
+  const host = request.headers.get("host");
   const state = url.searchParams.get("state");
   const secretCode = url.searchParams.get("secretCode");
   const expectedState = request.cookies.get(STATE_COOKIE)?.value;
+
+  const fail = (reason: string) => {
+    const response = redirectTo(`/login?error=${reason}`);
+    response.cookies.set(STATE_COOKIE, "", { ...stateCookieOptions(host), maxAge: 0 });
+    response.cookies.set(SESSION_COOKIE, "", { ...sessionCookieOptions(host), maxAge: 0 });
+    return response;
+  };
 
   // Le state doit être identique à celui posé au départ (usage unique).
   if (!state || !expectedState || state !== expectedState) {
@@ -50,9 +52,10 @@ export async function GET(request: NextRequest) {
       createdAt: Date.now(),
     };
 
+    // Le proxy envoie ensuite le tableau de bord sur app.contentunivers.fr.
     const response = redirectTo("/dashboard");
-    response.cookies.set(SESSION_COOKIE, seal(session), sessionCookieOptions());
-    response.cookies.delete(STATE_COOKIE);
+    response.cookies.set(SESSION_COOKIE, seal(session), sessionCookieOptions(host));
+    response.cookies.set(STATE_COOKIE, "", { ...stateCookieOptions(host), maxAge: 0 });
     return response;
   } catch {
     return fail("unknown");

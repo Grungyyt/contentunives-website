@@ -1,6 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
+  DASHBOARD_HOST,
   SESSION_COOKIE,
+  hostOf,
+  isSiteHost,
   seal,
   sessionCookieOptions,
   unseal,
@@ -18,6 +21,21 @@ function isPublic(pathname: string) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = hostOf(request.headers.get("host"));
+
+  // Le tableau de bord n'existe que sur app.contentunivers.fr.
+  if (
+    host !== DASHBOARD_HOST &&
+    isSiteHost(host) &&
+    (pathname === "/dashboard" || pathname.startsWith("/dashboard/"))
+  ) {
+    const target = new URL(request.url);
+    target.protocol = "https:";
+    target.host = DASHBOARD_HOST;
+    target.port = "";
+    return NextResponse.redirect(target, 308);
+  }
+
   const raw = request.cookies.get(SESSION_COOKIE)?.value;
   let session = unseal(raw);
   let renewed: Session | null = null;
@@ -56,7 +74,7 @@ export async function proxy(request: NextRequest) {
   }
 
   if (renewed) {
-    response.cookies.set(SESSION_COOKIE, seal(renewed), sessionCookieOptions());
+    response.cookies.set(SESSION_COOKIE, seal(renewed), sessionCookieOptions(host));
   } else if (!session && raw) {
     response.cookies.delete(SESSION_COOKIE);
   }
