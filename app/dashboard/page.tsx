@@ -43,9 +43,9 @@ export default async function DashboardPage() {
   );
 
   return (
-    <div className="flex flex-1 flex-col lg:flex-row">
+    <div className="flex flex-1 flex-col sm:flex-row">
       {/* Barre latérale (bureau) */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-zinc-200 bg-white lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col border-r border-zinc-200 bg-white sm:flex lg:w-60">
         <div className="flex h-16 items-center gap-2.5 border-b border-zinc-200 px-5">
           {/* Logo de marque (fond noir retiré par le filtre) */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -105,7 +105,7 @@ export default async function DashboardPage() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Barre du haut (mobile) */}
-        <header className="flex h-16 items-center justify-between gap-4 border-b border-zinc-200 px-6 lg:hidden">
+        <header className="flex h-16 items-center justify-between gap-4 border-b border-zinc-200 px-6 sm:hidden">
           <div className="flex items-center gap-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
