@@ -11,7 +11,13 @@ import {
 } from "@/lib/session";
 import { refreshTokens } from "@/lib/vth";
 
-const PUBLIC_PATHS = ["/login", "/auth/callback", "/api/auth/login", "/api/auth/logout"];
+const PUBLIC_PATHS = [
+  "/login",
+  "/auth/callback",
+  "/api/auth/login",
+  "/api/auth/logout",
+  "/api/ideas",
+];
 
 function isPublic(pathname: string) {
   return PUBLIC_PATHS.some(

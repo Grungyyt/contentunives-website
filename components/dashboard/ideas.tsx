@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { SuggestedIdea } from "@/lib/ai";
 import { IDEA_LABELS, uid, useDashboard, type IdeaStatus } from "./store";
 import { cardClass, inputClass, smallButtonClass } from "./ui";
 
@@ -15,7 +16,46 @@ export function IdeasTool({ userId }: { userId: string }) {
   const [title, setTitle] = useState("");
   const [concept, setConcept] = useState("");
   const [score, setScore] = useState(5);
+  const [brief, setBrief] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [suggestions, setSuggestions] = useState<SuggestedIdea[]>([]);
+  const [aiError, setAiError] = useState("");
   const ideas = [...data.ideas].reverse();
+
+  async function askAi() {
+    setLoading(true);
+    setAiError("");
+    try {
+      const response = await fetch("/api/ideas", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ brief }),
+      });
+      const payload = (await response.json().catch(() => null)) as {
+        ideas?: SuggestedIdea[];
+        error?: string;
+      } | null;
+      if (!response.ok || !payload?.ideas) {
+        setAiError(payload?.error ?? "L'IA a échoué. Réessaie.");
+        return;
+      }
+      setSuggestions(payload.ideas);
+    } catch {
+      setAiError("Impossible de joindre le serveur.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function keep(idea: SuggestedIdea) {
+    update({
+      ideas: [
+        ...data.ideas,
+        { id: uid(), title: idea.title, concept: idea.concept, score: idea.score, status: "idea" },
+      ],
+    });
+    setSuggestions((current) => current.filter((item) => item !== idea));
+  }
 
   return (
     <section id="idees" className={`${cardClass} scroll-mt-6`}>
@@ -30,6 +70,79 @@ export function IdeasTool({ userId }: { userId: string }) {
           {data.ideas.length} idées
         </span>
       </div>
+
+      <div className="rounded-xl border border-[#C15F3C]/30 bg-[#C15F3C]/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-medium text-zinc-900">Idées par IA</p>
+            <p className="text-xs text-zinc-500">
+              Quatre concepts de vidéo. Tu gardes ceux qui te plaisent.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={askAi}
+            disabled={loading}
+            className="h-9 rounded-lg bg-[#C15F3C] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#a94f30] disabled:opacity-60"
+          >
+            {loading ? "L'IA réfléchit…" : "Proposer des idées"}
+          </button>
+        </div>
+
+        <input
+          value={brief}
+          onChange={(event) => setBrief(event.target.value)}
+          placeholder="Ton envie, un thème, un public (facultatif)"
+          aria-label="Envie pour l'IA"
+          maxLength={300}
+          className={`${inputClass} mt-3`}
+        />
+
+        {aiError && <p className="mt-2 text-xs text-red-600">{aiError}</p>}
+
+        {suggestions.length > 0 && (
+          <ul className="mt-3 flex flex-col gap-2">
+            {suggestions.map((idea, index) => (
+              <li
+                key={`${idea.title}-${index}`}
+                className="rounded-lg border border-zinc-200 bg-white p-3"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span className="text-sm font-medium text-zinc-900">{idea.title}</span>
+                  <span
+                    className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${scoreTone(idea.score)}`}
+                  >
+                    {idea.score}/10
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-zinc-600">{idea.concept}</p>
+                <div className="mt-2 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => keep(idea)}
+                    className="rounded-lg border border-[#C15F3C] px-2 py-1 text-xs text-[#C15F3C] hover:bg-[#C15F3C]/10"
+                  >
+                    Garder
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSuggestions((current) => current.filter((item) => item !== idea))
+                    }
+                    className="rounded-lg border border-zinc-300 px-2 py-1 text-xs text-zinc-500 hover:text-zinc-900"
+                  >
+                    Ignorer
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <p className="mb-2 mt-5 text-xs uppercase tracking-wider text-zinc-400">
+        Ajouter à la main
+      </p>
 
       <form
         className="flex flex-col gap-2"
